@@ -1,0 +1,4 @@
+interface:
+  display_name: "Page GM"
+  short_description: "Workflow ecosystem incident gamemaster"
+  default_prompt: "Use $page-gm to diagnose this workflow failure, log it, and route a durable ecosystem fix."

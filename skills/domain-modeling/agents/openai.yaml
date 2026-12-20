@@ -1,0 +1,4 @@
+interface:
+  display_name: "Domain Modeling"
+  short_description: "Resolve business terms, relationships, and lifecycle rules"
+  default_prompt: "Clarify the domain concepts and rules that affect this change using the existing project documentation and code."

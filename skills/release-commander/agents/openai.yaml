@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Commander"
+  short_description: "Repo lifecycle and PR discipline"
+  default_prompt: "Use $release-commander to wrap this lane through verification, PR, wiki, and closeout."

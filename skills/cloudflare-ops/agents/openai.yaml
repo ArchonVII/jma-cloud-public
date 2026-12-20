@@ -1,0 +1,20 @@
+interface:
+  display_name: "Cloudflare Ops"
+  short_description: "Safe Cloudflare ops workflow"
+  default_prompt: "Use $cloudflare-ops to plan a Cloudflare DNS, Worker, Pages, Tunnel, Access, or Terraform change safely."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "cloudflare-api"
+      description: "Cloudflare API MCP server for scoped account inspection and API actions"
+      transport: "streamable_http"
+      url: "https://mcp.cloudflare.com/mcp"
+    - type: "mcp"
+      value: "cloudflare-docs"
+      description: "Cloudflare documentation MCP server for current product guidance"
+      transport: "streamable_http"
+      url: "https://docs.mcp.cloudflare.com/mcp"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workflow GH Triage"
+  short_description: "Diagnose GitHub and agent workflow issues"
+  default_prompt: "Use $workflow-gh-triage to diagnose this workflow or GitHub issue and route the fix to the right place."

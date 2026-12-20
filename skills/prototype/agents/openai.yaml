@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype"
+  short_description: "Answer design questions with throwaway code"
+  default_prompt: "Use $prototype to build a disposable artifact that answers this design question."
