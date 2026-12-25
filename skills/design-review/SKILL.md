@@ -75,9 +75,11 @@ For each item, a finding or "none":
 
 ## Findings
 
-Each finding opens with `Reach:` and gives: the item number, file:line or
-design section, the existing code it duplicates or conflicts with, and the
-smallest change that fixes it. Mark pre-existing issues. A finding is
+Each finding follows the order in
+`C:\Users\josep\skills\docs\all-agent-rules.md`, "Findings". It adds the
+item number at the start, the existing code it duplicates or conflicts with
+as part of its evidence, and the smallest change that fixes it before
+whether it blocks. Mark pre-existing issues. A finding is
 blocking only when it breaks a written repo requirement or one of the
 owner's standing rules (quote it, such as "one tool per job"); every other
 finding is non-blocking. Findings go to the

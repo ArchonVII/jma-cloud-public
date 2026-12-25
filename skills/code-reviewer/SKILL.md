@@ -58,8 +58,9 @@ reproduce or resolve a specific finding. Reuse valid evidence for the current
 diff; required CI owns the final full-suite run.
 
 Lead with findings, grouped by the two passes and ordered by severity within
-each. Each finding names the affected behavior and reach, concrete trigger,
-file/location, and governing requirement or evidence. Distinguish proven defects,
+each. Each finding follows the order in
+`C:\Users\josep\skills\docs\all-agent-rules.md`, "Findings", and adds the
+concrete trigger and the governing requirement as part of its evidence. Distinguish proven defects,
 reasonable risks, and unknowns. Avoid speculative cleanup and style findings
 already handled by tooling.
 
