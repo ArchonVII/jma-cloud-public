@@ -72,8 +72,8 @@ command or additional owner permission is needed to load a relevant skill.
 | Domain terms or business relationships determine behavior | `domain-modeling`, including during an otherwise settled implementation |
 | A cheap experiment would settle a design question | `prototype` |
 | A bug, failing test, or performance regression needs diagnosis | `systematic-debugging` before choosing a fix |
-| A behavior change needs regression protection or test-first implementation | `test-driven-development`; use the existing test harness |
-| Code or behavioral changes are ready to review | `code-reviewer` |
+| A bug fix needs a test, or behavior that already works could later break without anyone seeing it (physics, saves and loads, data formats, shared code paths) | `test-driven-development`; use the existing test harness |
+| Code or behavioral changes are ready to review | `code-reviewer` for your own check; the review itself is the one `close` section 2 names |
 | A result is about to be described as fixed, complete, or passing | `verification-before-completion` |
 | The authorized change is ready for delivery | `close` automatically |
 
@@ -101,8 +101,9 @@ Two cases have no skill and are handled here:
 
 ## 4. Make the first meaningful checkpoint
 
-For a normal PR lane, create a substantive checkpoint: a needed plan, a failing
-regression test, or the smallest useful implementation slice. Use `jma-commit`
+For a normal PR lane, create a substantive checkpoint: a needed plan, or
+the smallest slice that works in the running product (for work nobody runs, such
+as a library or a policy, through its real caller or command). Use `jma-commit`
 for selective staging. Push and open the draft PR from the actual template before
 continuing the remaining implementation. Do not manufacture a document or empty
 commit just to obtain a PR number. Follow a repo's explicit alternate delivery

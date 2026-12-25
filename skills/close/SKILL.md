@@ -48,13 +48,18 @@ repo's `AGENTS.md`, its reference docs, its decision log) before deleting a
 finished plan file. Independent later phases
 may remain; required corrections to this outcome may not be silently deferred.
 
-Load `code-reviewer` automatically for code or behavioral changes, using the
-actual diff and originating requirement. Review both standards and spec. Skills,
+The review of a code or behavioral change is the one the machine-wide rules
+name: on the owner's PC the other model's (`shared-agents.md` rule 9), in a cloud
+session GitHub's Codex review. `code-reviewer` is your own check of the actual
+diff against the originating requirement, on standards and spec; it comes before
+that review and does not replace it. Skills,
 prompts, policies, and workflow configuration can change behavior even when
 written as Markdown. Only purely editorial changes use focused semantic/link
 checks without a behavioral review. Reuse a current review of the same diff; inspect subsequent changes
-for what invalidates it. Fix actionable findings and use `systematic-debugging`
-when a failure needs diagnosis. Do not reinstall unavailable specialist skills.
+for what invalidates it. Handle findings as `orchestrator-rules.md`, "Questions
+and owner attention", says for a blocking and a non-blocking one, and use
+`systematic-debugging` when a failure needs diagnosis. Do not reinstall
+unavailable specialist skills.
 
 ## 3. Verify proportionally
 

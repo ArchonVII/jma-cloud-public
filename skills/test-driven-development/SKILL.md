@@ -1,9 +1,9 @@
 ---
 name: test-driven-development
-description: "Use when implementing or fixing behavior that needs regression protection, selecting a meaningful test boundary, or working test-first with an existing test harness."
+description: "Use when implementing or fixing behavior that needs regression protection, or selecting a meaningful test boundary in an existing test harness."
 metadata:
   category: testing
-  triggers: behavior change, regression test, test-first, red green refactor
+  triggers: behavior change, regression test, test boundary
 ---
 
 # Test Behavior Incrementally
@@ -54,14 +54,20 @@ first three fits.
 
 ## Work one meaningful slice at a time
 
-1. **Red:** write or adapt a focused test for the intended behavior. Derive the
+1. **Order:** for new behavior, make it work in the product first, then add the
+   test. For a bug fix that needs a test, write the test before the fix, unless
+   your brief sets another order.
+2. **Test:** write or adapt a focused test for the intended behavior. Derive the
    expected result independently from the contract, a worked example, or trusted
-   fixture. Run it and confirm failure for the intended reason, not broken setup.
-2. **Green:** implement enough to satisfy that behavior. Run the focused test
-   and relevant nearby checks when the change could affect them.
-3. **Refactor:** simplify the touched code where warranted, keeping the behavior
+   fixture. Confirm the test can fail for the intended reason, not broken setup:
+   a bug's test fails before the fix; for a test of behavior that already works,
+   use the probe described below when its value is uncertain.
+3. **Fix:** for a bug, implement enough to satisfy that behavior. In both cases
+   run the focused test and relevant nearby checks when the change could affect
+   them.
+4. **Simplify:** simplify the touched code where warranted, keeping the behavior
    protected. Avoid speculative abstractions and unrelated cleanup.
-4. Repeat for the next meaningful behavior; do not write a bulk suite against
+5. Repeat for the next meaningful behavior; do not write a bulk suite against
    imagined implementation details before learning from the first slice.
 
 Existing implementation is not disposable merely because a test was written
