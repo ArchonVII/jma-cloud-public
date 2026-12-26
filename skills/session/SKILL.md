@@ -39,8 +39,8 @@ Use `manager` when the request itself is a project briefing or status assessment
   (`C:\Users\josep\skills\docs\handoff-rules.md`). Do not create a separate memory-note workflow.
 - For a read-only conversation, report the result; no delivery ceremony is needed.
 
-When a step is finished, and before a session ends, bring the work's plan
-file in `docs/lanes/` current; not after each brief, review or answer
-(`shared-agents.md` rule 22).
+Bring the work's plan file in `docs/lanes/` current at the moments the owner's
+rules name (`C:\Users\josep\skills\docs\orchestrator-rules.md`, "Handoffs and
+plans").
 Finish running operations and collect their results before writing `HANDOFF.md`.
 Session never duplicates open's setup, close's delivery, or the project's plan.
