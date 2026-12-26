@@ -1,6 +1,6 @@
 ---
 name: jma-prompt
-description: "Use when crafting a high-leverage prompt packet for Fable, Claude, Codex, Gemini, or another implementer/design model after the goal is important enough that a casual prompt would waste the model's margin."
+description: "Use when crafting a high-leverage prompt packet that asks Fable, Claude, Codex, Gemini, or another premium model for planning, design, or critique, after the goal is important enough that a casual prompt would waste the model's margin."
 metadata:
   category: technique
   triggers:
@@ -11,8 +11,6 @@ metadata:
     - scout-then-design
     - lock-mechanical-open-semantic
     - evidence-not-conclusions
-    - implementer-handoff
-    - codex-handoff
 ---
 
 # JMA Prompt
@@ -29,14 +27,14 @@ and which model is the right recipient.
 
 - You are about to use a premium model such as Fable for planning, critique, or
   a difficult design question.
-- You are handing a non-trivial implementation to another agent and want one
-  prompt to carry the contract cleanly.
 - The problem needs curated repo context, not a repo crawl.
 - You want the model to challenge your framing instead of transcribing it.
 - The output must be auditable later: prompt, rationale, response, evaluation.
 
 **Not for:** trivial edits, quick Q&A, direct coding you will do yourself, or
-cases where the goal is still too vague. Settle what the slice is first.
+cases where the goal is still too vague. Settle what the slice is first. Nor for
+handing work to a `builder`, `player`, `researcher` or `reviewer`: the brief
+format and what a brief carries are in `shared-agents.md`, "Delegating work".
 
 ## Core Principles
 
@@ -68,7 +66,6 @@ Decide what the model is being paid to do.
 | --- | --- | --- |
 | Scout | The highest-leverage problem is not yet certain. | Reasoning memo: independent diagnosis, keep/reduce/rebuild read, proposed design question. |
 | Design | The lever is known but the model/mechanics are not. | Design doc: generative model, load-bearing idea, minimal interface, acceptance criteria. |
-| Implement | The design is settled and the value is disciplined execution. | Draft PR or patch with verification record. |
 | Review | You need adversarial validation of a proposed plan or result. | Findings, risks, refutations, and recommended next action. |
 
 For Fable-style use, default to **Scout -> Design -> cheaper implementation**.
@@ -86,7 +83,7 @@ is important enough to learn from:
   place. Number responses so iterations stack; do not invent a new path per run.
 - `evaluation.md` - how the result will be judged.
 
-For normal implementer handoffs, a gitignored scratch packet is fine. For
+For a one-off packet, a gitignored scratch file is fine. For
 strategic model-routing experiments, keep the record in reviewed docs so future
 agents can inspect what worked. When the record lives in a reviewed or
 wiki-backed docs area, follow that area's own conventions (frontmatter,
@@ -119,8 +116,8 @@ Make the split explicit for this prompt.
 | non-goals and deferred work | critique of the current attempt |
 | exact verification or evaluation gates | better problem framing |
 
-Calibrate by recipient. A creative design model gets more open semantic space.
-A deterministic executor gets more locked implementation boundaries.
+Calibrate by recipient. A creative design model gets more open semantic space;
+a reviewer gets more locked criteria.
 
 ### 6. Avoid anchoring when independence is the point
 
@@ -145,11 +142,11 @@ Risky:
 
 ### 7. Require a first artifact that earns the design
 
-For implementation prompts, require design-comparison-first: the first artifact
-must compare at least two viable designs and try to refute the prompt sketch
-before coding.
+For design prompts whose lever is known, require design-comparison-first: the
+first artifact must compare at least two viable designs and try to refute the
+prompt sketch before it settles on one.
 
-For Fable-style design prompts, require scout-first when the lever is uncertain:
+When the lever is uncertain, require scout-first:
 the first artifact is a reasoning memo, not code, schemas, or a final design.
 
 ### 8. Close the loop
@@ -170,14 +167,14 @@ After the model responds:
 
 Recipient: <model/agent and why this is the right route>
 Repo: <absolute path>
-Branch/worktree: <exact branch and worktree, if execution is involved>
+Branch: <exact branch or commit to read>
 Record: <path to packet/process/response/evaluation files, if durable>
 
 ## Mission
 <What this prompt must prove or decide.>
 
 ## Route
-<Scout | Design | Implement | Review>
+<Scout | Design | Review>
 <Why this route spends the recipient's margin well.>
 
 ## Locked
@@ -199,10 +196,10 @@ Record: <path to packet/process/response/evaluation files, if durable>
 - <Open dependency and exact check that would resolve it>
 
 ## Required First Artifact
-<Scout memo | design comparison | review findings | implementation plan>
+<Scout memo | design comparison | review findings>
 
 ## Deliverable
-<Reasoning memo, design doc, draft PR, patch, or review report.>
+<Reasoning memo, design doc, or review report.>
 <State exactly what not to do: no code, no schemas, do not merge, etc.>
 ```
 
@@ -217,18 +214,8 @@ leap.
 2. **Pass 2 - Design:** finalize from Pass 1. Ask for the generative model, the
    load-bearing idea in depth, minimal interface, acceptance criteria,
    invariants, and open dependencies.
-3. **Application phase:** route implementation, schemas, migration, wiring, and
-   exhaustive tests to Opus/Sonnet/Codex or normal repo agents.
-
-## Implementer Handoff Shape
-
-Use this when the design is mostly settled and another agent should build.
-
-- Lock file placement, IDs, dependencies, non-goals, and verification commands.
-- Leave internal factoring and edge-case mechanics open where judgment matters.
-- Require design-comparison-first before code.
-- Require a draft PR or patch with commands and results.
-- Review claims against the code, not the summary.
+3. **Application phase:** build the accepted design as `shared-agents.md`
+   rule 3 says: yourself, or through a `builder` brief.
 
 ## Common Mistakes
 
