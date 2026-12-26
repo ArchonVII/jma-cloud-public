@@ -1,9 +1,6 @@
-browser-backend-check
 close
 cloudflare-ops
 code-reviewer
-decisions
-design-review
 domain-modeling
 github
 jma-commit
@@ -12,14 +9,11 @@ jma-git-pr-lifecycle
 jma-prompt
 manager
 open
-page-gm
 playwright-cli
 prototype
 release-commander
 session
-system-probe
 systematic-debugging
 test-driven-development
 verification-before-completion
 verify-assumptions
-workflow-gh-triage
