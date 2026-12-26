@@ -1,6 +1,6 @@
 ---
 name: session
-description: "Use when starting or resuming a work session, asking for a briefing, pausing, or ending a session."
+description: "Use when starting or resuming a work session, asking for a session briefing, or pausing or ending a session."
 metadata:
   category: workflow
   triggers: session, resume, briefing, pause, wrap up

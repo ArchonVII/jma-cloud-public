@@ -1,9 +1,9 @@
 ---
 name: manager
 description: >-
-  Use when the user asks for project status, a session briefing,
+  Use when the user asks for project status, a project briefing,
   implementation planning, cross-workstream coordination, documentation or
-  system-integrity review, conflicting decisions, or a repository refresh.
+  system-integrity review, or a ruling on conflicting decisions.
 ---
 
 # Project Manager
@@ -17,12 +17,13 @@ request. Follow repository authority and delivery policy; never edit protected
 1. Verify the repo root and read its applicable agent instructions. Reuse
    current-session reads when available; inspect declared start/status maps to
    locate the sources needed for this request.
-2. Resolve status in order: an existing repo-declared target; `docs/STATUS.md`
-   with installed `docs:status`; existing `docs/project-status.md`; or `none`.
-   For `none`, report from git and declared indexes without inventing a ledger.
-3. Resolve active plans through repo selection or explicit active metadata.
-   `docs/plans/` is only a convention. Unselected and legacy
-   `docs/superpowers/plans/` documents are history, regardless of timestamp.
+2. For status, read `HANDOFF.md` at the repo root, then the plan files in
+   `docs/lanes/` it names, then the open pull requests. Use another status file
+   only where the repo's `AGENTS.md` names one. Where there is no `HANDOFF.md`,
+   report from git and declared indexes without inventing a ledger.
+3. The active plans are the files in `docs/lanes/`. Documents in `docs/plans/`
+   and `docs/superpowers/plans/` are history, regardless of timestamp, unless
+   the repo's `AGENTS.md` names them.
 4. Use capsule, wiki, generated-status, and other specialized workflows only
    when declared and installed. Preserve existing schemas and canonical homes.
 

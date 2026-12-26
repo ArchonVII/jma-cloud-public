@@ -89,8 +89,9 @@ only when the change or finding warrants it.
 
 Before a merge-readiness claim, inspect required review decisions, requested
 reviewers, change requests, unresolved blocking threads, and required provider
-checks according to repository policy. Handle existing advisory comments, but
-do not invent a waiting timer or completion sentinel for comment-only review.
+checks according to repository policy. Wait for the review
+section 2 names as its rule says. Handle existing advisory comments, but do not
+invent a waiting timer or completion sentinel for any other comment-only review.
 
 Mark the PR ready when its applicable readiness requirements are satisfied.
 In review mode, stop here and state any remaining required review or CI state;
