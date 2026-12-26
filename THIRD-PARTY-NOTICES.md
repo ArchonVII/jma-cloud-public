@@ -1,7 +1,7 @@
 # Adapted engineering practices
 
 Selected concepts in domain-modeling, test-driven-development,
-systematic-debugging, code-reviewer and the two no-skill cases in `open`
+systematic-debugging, code-reviewer and two of the no-skill cases in `open`
 section 3 are adapted from
 [Matt Pocock's skills](https://github.com/mattpocock/skills), reviewed 2026-10-27.
 The local versions preserve repository authority, owner authorization, existing

@@ -83,7 +83,7 @@ remember specialist names. For a missing skill, use the relevant method directly
 and report any material limitation; do not invent a Skill API or install packages
 as a prerequisite. Specialist methods live in their skills, not in this table.
 
-Two cases have no skill and are handled here:
+Four cases have no skill and are handled here:
 
 - **A material choice is unresolved.** Separate facts to investigate from
   choices the owner needs to make, and research the facts. Ask first the
@@ -91,6 +91,14 @@ Two cases have no skill and are handled here:
   and a recommended answer, through the owner's question channel. In the
   work's plan file, distinguish accepted decisions, proposals, discovered
   facts, and still-open questions.
+- **Something custom is about to be designed** (a system, pipeline, format or
+  workaround, not a routine fix). First find how it is normally done: the
+  official documentation for the version in use, published practice, a tool or
+  library that exists. Use that where it meets the need. Otherwise the plan
+  file or PR body names the sources read and the gap that needs custom work.
+- **The owner is to judge several points** (findings, proposed changes,
+  mockups, questions). Put them on the [review page](references/review-page.md),
+  one point per row.
 - **Understood multi-step work needs sequencing.** Write the plan in the
   work's plan file in `docs/lanes/`, never a second file. Preserve the repo's plan
   schema; otherwise give the steps in dependency order, each naming the

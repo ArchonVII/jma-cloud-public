@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review page</title>
+<meta name="claude:search" content="A review table: one point per row with a proposed change, pictures, Agree and Disagree buttons and a comment box that saves as you type.">
+<!-- Fill in the JSON block below and nothing else; review-page.md beside this file says how. -->
+<script id="review" type="application/json">
+{
+  "id": "example-2026-01-31",
+  "title": "Example review: sign-up page",
+  "summary": ["Score: 24 of 40.", "Fix first: rows 1 and 2."],
+  "rows": [
+    {
+      "id": "error-text",
+      "group": "Fixes",
+      "problem": "A wrong email address is accepted with no message",
+      "change": "Show \"Enter a full email address\" under the box and keep Submit off until it is right",
+      "suggested": "Agree",
+      "why": "Two of the five test sign-ups could not be answered.",
+      "checked": "Typed \"sam@\" in the running app and pressed Submit.",
+      "scenario": "Sign-up page, 1920x1080 screen, browser maximized",
+      "before": "",
+      "after": ""
+    },
+    {
+      "id": "phone-field",
+      "group": "Fixes",
+      "problem": "The phone box takes letters",
+      "change": "Accept digits, spaces, + and - only",
+      "suggested": "Agree",
+      "why": "",
+      "checked": "Not checked: read in the code only."
+    },
+    {
+      "id": "question-phone-required",
+      "group": "Questions",
+      "problem": "Is a phone number required to sign up?",
+      "change": "No: leave it optional",
+      "suggested": "Agree"
+    }
+  ],
+  "method": ["The app ran locally with made-up accounts."]
+}
+</script>
+<style>
+/* The pigafetta workbench look: its colors, solid panes, hairlines, monospace, no rounding or shadow. */
+:root {
+  color-scheme: dark;
+  --bg: #000; --pane: #0a0c10; --pane2: #0d1116; --line: #1a1f26; --line2: #232a33;
+  --text: #d8dde2; --dim: #7d8590; --accent: #5fb1ff; --yes: #6dca8a; --no: #f4c46a; --warn: #e36b6b;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 12px/1.35 'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+button, textarea, input { font: inherit; color: inherit; }
+button { background: var(--pane2); border: 1px solid var(--line2); padding: 2px 6px; cursor: pointer; }
+button:hover { border-color: var(--dim); }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 0; }
+.strip { display: flex; flex-wrap: wrap; align-items: center; background: var(--pane); border-bottom: 1px solid var(--line); color: var(--dim); }
+.strip > * { padding: 3px 8px; border-right: 1px solid var(--line); }
+h1 { font-size: 12px; margin: 0; color: var(--text); }
+#status { margin-left: auto; border-right: 0; color: var(--yes); }
+.is-warn, #status.is-warn { color: var(--warn); }
+#problems, #summary { margin: 0; padding: 4px 8px 4px 24px; border-bottom: 1px solid var(--line); }
+.tabs button { border-width: 0 1px 0 0; background: none; color: var(--dim); }
+.tabs button[aria-selected="true"] { background: var(--line2); color: var(--text); }
+.strip label { display: flex; align-items: center; gap: 6px; }
+#list { container-type: inline-size; }
+.row { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.2fr) 40px 62px 50px 66px minmax(130px, 18%); column-gap: 8px; align-items: center; padding: 3px 6px; border-bottom: 1px solid var(--line); }
+.head { position: sticky; top: 0; z-index: 1; background: var(--pane2); color: var(--dim); font-size: 11px; }
+.row.is-open { background: var(--pane2); }
+.row.is-agree { background: #0c1f14; }
+.row.is-disagree { background: #261d0c; }
+.row span { overflow-wrap: anywhere; }
+.no, .sug { color: var(--dim); }
+.no { text-align: right; }
+.row button { width: 100%; padding: 2px 0; }
+.view { border: 0; background: none; color: var(--accent); text-decoration: underline; }
+[data-verdict="agree"][aria-pressed="true"] { background: var(--yes); border-color: var(--yes); color: #000; }
+[data-verdict="disagree"][aria-pressed="true"] { background: var(--no); border-color: var(--no); color: #000; }
+textarea { width: 100%; height: 23px; display: block; resize: none; overflow: hidden; background: var(--bg); border: 1px solid var(--line2); padding: 2px 5px; }
+.general { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px; align-items: center; padding: 4px 8px; border-bottom: 1px solid var(--line); color: var(--dim); }
+#detail { background: var(--pane); padding: 8px; overflow: auto; }
+#detail p { margin: 6px 0; max-width: 100ch; }
+#detail b { color: var(--dim); font-weight: 400; }
+#detail img { display: block; max-width: 100%; margin-top: 6px; border: 1px solid var(--line2); }
+#detail img.is-full { max-width: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; }
+[data-side][aria-pressed="true"], #zoom[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+details { padding: 4px 8px; color: var(--dim); }
+#copy-box { height: 160px; overflow: auto; }
+
+/* Wide window: the point's pictures and evidence sit beside the table; drag the table's corner to resize. */
+@media (min-width: 1500px) {
+  body { height: 100vh; display: flex; flex-direction: column; }
+  #panes { flex: 1; min-height: 0; display: flex; }
+  #list { width: 64%; max-width: 85%; resize: horizontal; overflow: auto; border-right: 1px solid var(--line2); }
+  #detail { flex: 1; }
+  #close { display: none; }
+}
+/* Narrower: they open over the table. */
+@media (max-width: 1499px) {
+  #detail { position: fixed; inset: 0; z-index: 3; }
+  #detail:not(.is-open) { display: none; }
+}
+/* Phone only. A laptop window at 150% zoom is about 1,000px wide and keeps the table. */
+@container (max-width: 820px) {
+  .head { display: none; }
+  .row { grid-template-columns: 24px repeat(4, minmax(0, 1fr)); row-gap: 6px; padding: 8px 6px; }
+  .prob, .chg, .com { grid-column: 2 / -1; }
+  .chg::before { content: "Change: "; color: var(--dim); }
+  .vw { grid-column: 2; }
+  .row button { min-height: 36px; }
+  textarea { font-size: 16px; height: 32px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="strip">
+    <h1 id="title"></h1>
+    <span>Agree = do what the Proposed change column says</span>
+    <span id="count"></span>
+    <span id="status" role="status">Connecting…</span>
+  </div>
+  <ul id="problems" class="is-warn" hidden></ul>
+  <ul id="summary" hidden></ul>
+  <div class="strip">
+    <div class="tabs" id="tabs" role="tablist" style="padding:0"></div>
+    <label><input type="checkbox" id="only-open"> Only unanswered</label>
+    <button type="button" id="take-rest">Take the suggestion on every unanswered row here</button>
+    <button type="button" id="copy">Copy answers</button>
+  </div>
+  <textarea id="copy-box" readonly aria-label="Answers to copy" hidden></textarea>
+  <div class="general"><label for="note-general">Anything not on a row</label><textarea id="note-general" rows="1"></textarea></div>
+</header>
+<div id="panes">
+  <main id="list" role="table" aria-label="Points to answer"></main>
+  <aside id="detail" aria-label="Pictures and evidence"></aside>
+</div>
+<details id="method-box" hidden><summary>How it was checked</summary><ul id="method"></ul></details>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const R = JSON.parse($('review').textContent);
+  const rows = R.rows.map((r, i) => ({ ...r, n: i + 1, group: r.group || 'Points' }));
+  // No prototype, so a row may be called "constructor".
+  const dict = (from) => Object.assign(Object.create(null), from);
+  const byId = dict(Object.fromEntries(rows.map((r) => [r.id, r])));
+  const groups = [...new Set(rows.map((r) => r.group))];
+  const KEY = 'review-page:' + R.id;
+
+  // A page that is filled in wrong says so, instead of losing an answer.
+  const problems = [];
+  if (!/^[a-z0-9-]+$/.test(R.id || '')) problems.push('The review needs an id of lowercase letters, digits and hyphens.');
+  rows.forEach((r) => {
+    if (!/^[a-z0-9-]+$/.test(r.id || '') || r.id === 'general') problems.push(`Row ${r.n} needs an id of lowercase letters, digits and hyphens, other than "general".`);
+    else if (byId[r.id].n !== r.n) problems.push(`Rows ${r.n} and ${byId[r.id].n} have the same id.`);
+    if (!r.problem || !r.change) problems.push(`Row ${r.n} needs a problem and a proposed change.`);
+    if (!['Agree', 'Disagree'].includes(r.suggested)) problems.push(`Row ${r.n} needs "suggested": Agree or Disagree.`);
+  });
+  problems.forEach((p) => $('problems').append(el('li', '', p)));
+  $('problems').hidden = !problems.length;
+
+  document.title = $('title').textContent = R.title;
+  (R.summary || []).forEach((t) => $('summary').append(el('li', '', t)));
+  $('summary').hidden = !R.summary?.length;
+  (R.method || []).forEach((t) => $('method').append(el('li', '', t)));
+  $('method-box').hidden = !R.method?.length;
+
+  // ---- answers ----
+  // An answer holds the proposal it was given to. If that text changes later, the verdict no longer counts.
+  // `dirty` holds, per row, the fields changed here that the shared store does not have yet.
+  let state = dict(), dirty = dict();
+  try { const kept = JSON.parse(localStorage.getItem(KEY)) || {}; state = dict(kept.state); dirty = dict(kept.dirty); } catch {}
+  const get = (id) => (state[id] ||= { verdict: '', note: '', change: '' });
+  const verdict = (id) => (state[id] && byId[id] && state[id].change === byId[id].change ? state[id].verdict : '');
+  const answered = (id) => !!(verdict(id) || state[id]?.note.trim());
+  let keptHere = true;
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ state, dirty })); keptHere = true; } catch { keptHere = false; } };
+  const say = (text, warn) => { $('status').textContent = text; $('status').classList.toggle('is-warn', !!warn); };
+
+  let db = null, loaded = false, settled = false;
+  const timers = dict(), writing = dict(), again = dict();
+  const notShared = () => say(keptHere ? 'Saved in this browser only. Press Copy answers when you are done.' : 'Nothing is being saved. Press Copy answers before you close this page.', true);
+  function edited(id, field, wait) {
+    dirty[id] = { ...dirty[id], [field]: true }; keep(); count();
+    if (!db) { if (settled) notShared(); return; }
+    say('Saving…');
+    clearTimeout(timers[id]);
+    timers[id] = setTimeout(() => { delete timers[id]; push(id); }, wait);
+  }
+  async function push(id) {
+    if (!db || !loaded) return; // A write replaces the whole answer, so it waits for the saved one.
+    if (writing[id]) { again[id] = true; return; }
+    writing[id] = true;
+    let failed = false;
+    try { await db.doc('answers/' + id).set({ ...get(id) }); } catch { failed = true; }
+    writing[id] = false;
+    if (again[id]) { again[id] = false; push(id); return; }
+    if (failed) { say('Some answers did not save. They are kept in this browser; press Copy answers to be safe.', true); return; }
+    if (!timers[id]) delete dirty[id];
+    keep();
+    if (!Object.keys(dirty).length) say('Saved');
+  }
+
+  // ---- table ----
+  const list = $('list'), els = dict();
+  const cell = (cls, text, role = 'cell') => { const n = el('span', cls, text); n.setAttribute('role', role); return n; };
+  const head = el('div', 'row head'); head.setAttribute('role', 'row');
+  ['#', 'Problem', 'Proposed change', 'View', 'Suggested', 'Agree', 'Disagree', 'Comment'].forEach((t) => head.append(cell('', t, 'columnheader')));
+  list.append(head);
+  const grow = (t) => { t.style.height = ''; if (t.scrollHeight > t.clientHeight + 2) t.style.height = t.scrollHeight + 2 + 'px'; };
+  function verdictButton(r, v) {
+    const b = el('button', '', v === 'agree' ? 'Agree' : 'Disagree');
+    b.type = 'button'; b.dataset.verdict = v; b.dataset.row = r.id;
+    b.setAttribute('aria-label', `${b.textContent} with row ${r.n}`);
+    b.addEventListener('click', () => {
+      const s = get(r.id);
+      s.verdict = verdict(r.id) === v ? '' : v; s.change = r.change;
+      paint(r.id); edited(r.id, 'verdict', 0);
+    });
+    return b;
+  }
+  const wrap = (node, cls) => { const c = cell(cls || ''); c.append(node); return c; };
+  rows.forEach((r) => {
+    const row = el('div', 'row'); row.setAttribute('role', 'row');
+    const view = el('button', 'view', 'View'); view.type = 'button';
+    view.setAttribute('aria-label', 'View pictures and evidence for row ' + r.n);
+    view.addEventListener('click', () => open(r, view));
+    const note = el('textarea'); note.rows = 1; note.setAttribute('aria-label', 'Comment on row ' + r.n);
+    note.addEventListener('input', () => { get(r.id).note = note.value; grow(note); edited(r.id, 'note', 600); });
+    row.append(cell('no', r.n), cell('prob', r.problem), cell('chg', r.change), wrap(view, 'vw'), cell('sug', r.suggested),
+      wrap(verdictButton(r, 'agree')), wrap(verdictButton(r, 'disagree')), wrap(note, 'com'));
+    list.append(row);
+    els[r.id] = { row, note };
+  });
+  els.general = { note: $('note-general') };
+  $('note-general').addEventListener('input', (e) => { get('general').note = e.target.value; grow(e.target); edited('general', 'note', 600); });
+
+  function paint(id) {
+    const e = els[id]; if (!e) return;
+    const s = get(id);
+    if (e.note.value !== s.note) { e.note.value = s.note; grow(e.note); }
+    if (!e.row) return;
+    const v = verdict(id);
+    e.row.classList.toggle('is-agree', v === 'agree');
+    e.row.classList.toggle('is-disagree', v === 'disagree');
+    document.querySelectorAll(`[data-row="${id}"]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.verdict === v)));
+  }
+
+  // ---- tabs, filter, count ----
+  let current = groups[0];
+  const tabs = groups.map((g) => {
+    const b = el('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+    b.addEventListener('click', () => { current = g; filter(true); count(); });
+    $('tabs').append(b);
+    return b;
+  });
+  $('tabs').hidden = groups.length < 2;
+  // With the filter on, a row just answered stays until the tab or filter changes, so nothing jumps.
+  function filter(again) {
+    rows.forEach((r) => {
+      const row = els[r.id].row;
+      if (r.group !== current) row.hidden = true;
+      else if (again) row.hidden = $('only-open').checked && answered(r.id);
+    });
+    rows.forEach((r) => grow(els[r.id].note));
+  }
+  function count() {
+    const n = (v) => rows.filter((r) => verdict(r.id) === v).length;
+    $('count').textContent = `${rows.filter((r) => answered(r.id)).length} of ${rows.length} answered, ${n('agree')} agree, ${n('disagree')} disagree`;
+    groups.forEach((g, i) => {
+      const left = rows.filter((r) => r.group === g && !answered(r.id)).length;
+      tabs[i].textContent = `${g}: ${left ? left + ' to answer' : 'done'}`;
+      tabs[i].setAttribute('aria-selected', String(g === current));
+    });
+  }
+  $('only-open').addEventListener('change', () => filter(true));
+  $('take-rest').addEventListener('click', () => {
+    rows.filter((r) => r.group === current && !answered(r.id)).forEach((r, i) => {
+      Object.assign(get(r.id), { verdict: r.suggested.toLowerCase(), change: r.change });
+      paint(r.id); edited(r.id, 'verdict', 100 * i);
+    });
+  });
+
+  // ---- pictures and evidence ----
+  const detail = $('detail');
+  let from = null;
+  function open(r, button) {
+    from = button;
+    rows.forEach((x) => els[x.id].row.classList.toggle('is-open', x === r));
+    detail.textContent = '';
+    const acts = el('div', 'acts');
+    acts.append(verdictButton(r, 'agree'), verdictButton(r, 'disagree'));
+    detail.append(acts);
+    const sides = [['before', 'Before'], ['after', 'After']].filter(([k]) => r[k]);
+    if (sides.length) {
+      const img = el('img');
+      const show = (k) => {
+        img.src = r[k]; img.alt = `${k === 'after' ? 'After' : 'Before'} picture for row ${r.n}`;
+        detail.querySelectorAll('[data-side]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.side === k)));
+      };
+      sides.forEach(([k, t]) => {
+        const b = el('button', '', t); b.type = 'button'; b.dataset.side = k;
+        b.addEventListener('click', () => show(k)); acts.append(b);
+      });
+      const zoom = el('button', '', 'Full size'); zoom.type = 'button'; zoom.id = 'zoom';
+      zoom.addEventListener('click', () => zoom.setAttribute('aria-pressed', String(img.classList.toggle('is-full'))));
+      acts.append(zoom);
+      show(sides[sides.length - 1][0]);
+      detail.append(img);
+    }
+    const close = el('button', '', 'Close'); close.type = 'button'; close.id = 'close';
+    close.addEventListener('click', shut); acts.append(close);
+    [['Row ' + r.n, r.problem], ['Proposed change', r.change], ['Picture', sides.length ? r.scenario : ''], ['Why', r.why], ['Checked', r.checked]].forEach(([k, v]) => {
+      if (!v) return;
+      const p = el('p'); p.append(el('b', '', k + ': '), v); detail.append(p);
+    });
+    detail.classList.add('is-open');
+    paint(r.id);
+    close.focus();
+  }
+  function shut() { detail.classList.remove('is-open'); from?.focus(); }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+
+  // ---- copy ----
+  $('copy').addEventListener('click', async () => {
+    const text = JSON.stringify({ review: R.id, general: state.general?.note || '', answers: rows.map((r) => ({ row: r.n, id: r.id, change: r.change, verdict: verdict(r.id), comment: state[r.id]?.note || '' })) }, null, 1);
+    try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Copied'; }
+    catch { $('copy-box').value = text; $('copy-box').hidden = false; $('copy-box').select(); }
+  });
+
+  Object.keys(els).forEach(paint);
+  filter(true); count();
+  if (matchMedia('(min-width: 1500px)').matches && rows[0]) open(rows[0], null);
+
+  // ---- shared saving, when the page is a Claude artifact that declares db ----
+  function take(snap) {
+    snap.docs.forEach((d) => {
+      if (!els[d.id]) return;
+      const v = d.data(), s = get(d.id), mine = dirty[d.id] || {};
+      if (!mine.verdict) {
+        s.verdict = ['agree', 'disagree'].includes(v.verdict) ? v.verdict : '';
+        s.change = String(v.change ?? '');
+      }
+      if (!mine.note) s.note = String(v.note ?? '');
+      paint(d.id);
+    });
+    keep(); count();
+    if (snap.metadata?.fromCache) return;
+    settled = loaded = true; clearTimeout(slow);
+    const unsent = Object.keys(dirty).filter((id) => els[id] && !timers[id] && !writing[id]);
+    unsent.forEach(push);
+    if (!Object.keys(dirty).length) say('Answers save as you type');
+  }
+  const alone = () => { db = null; settled = true; clearTimeout(slow); notShared(); };
+  const slow = setTimeout(() => { settled = true; say('Saved answers are slow to load. You can start; they are kept in this browser meanwhile.', true); }, 10000);
+  (window.claude?.use ? window.claude.use('db') : Promise.resolve(null)).then((store) => {
+    if (!store) { alone(); return; }
+    db = store;
+    db.collection('answers').onSnapshot(take, alone);
+  }).catch(alone);
+}
+</script>
+</body>
+</html>
