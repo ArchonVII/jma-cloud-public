@@ -36,8 +36,7 @@ Use `manager` when the request itself is a project briefing or status assessment
 - When the owner requests a pause or says "bookmark this", finish running
   operations to a safe checkpoint and update the work's plan file in
   `docs/lanes/` as the owner's handoff rules say
-  (`C:\Users\josep\skills\docs\orchestrator-rules.md`, "Durable handoffs and
-  plans"). Do not create a separate memory-note workflow.
+  (`C:\Users\josep\skills\docs\handoff-rules.md`). Do not create a separate memory-note workflow.
 - For a read-only conversation, report the result; no delivery ceremony is needed.
 
 When a step is finished, and before a session ends, bring the work's plan

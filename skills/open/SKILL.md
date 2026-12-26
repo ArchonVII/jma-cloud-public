@@ -46,7 +46,7 @@ repo gets this pair in its first commit.
 
 Keep the requirements in the work's plan file in `docs/lanes/` or the PR body.
 An issue being worked has one plan file there
-(`C:\Users\josep\skills\docs\orchestrator-rules.md`, "Durable handoffs and
+(`C:\Users\josep\skills\docs\orchestrator-rules.md`, "Handoffs and
 plans"). For a no-issue change, the PR body is the record unless
 the repo's `AGENTS.md` names another file; create no second ledger merely for
 this skill. Reuse facts recorded earlier in this session.
