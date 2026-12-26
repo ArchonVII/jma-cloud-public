@@ -9,8 +9,7 @@ metadata:
 # Diagnose Before Fixing
 
 Build evidence for the mechanism causing the reported symptom, then change it.
-Load this method automatically on unexpected failures; do not wait for the owner
-to request debugging by name. Preserve unrelated work and the user's actual
+Preserve unrelated work and the user's actual
 reported outcome throughout the investigation.
 
 ## 1. Establish a useful failure signal

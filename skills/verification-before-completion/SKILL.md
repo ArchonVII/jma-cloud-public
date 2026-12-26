@@ -8,8 +8,8 @@ metadata:
 
 # Evidence Before Completion Claims
 
-Match each claim to evidence that actually establishes it. Load this check
-automatically before reporting a result; it is not another full test run.
+Match each claim to evidence that actually establishes it. This is
+not another full test run.
 
 1. Identify the claim and relevant revision, input, environment, or runtime.
 2. Inspect the evidence: command result and exit status, required CI for that

@@ -8,9 +8,8 @@ metadata:
 
 # Review Against the Contract
 
-Review the actual change and the behavior it must deliver. Load this skill
-automatically when a behavioral implementation is ready for review; no owner
-slash command is required. Repository review requirements remain authoritative.
+Review the actual change and the behavior it must deliver.
+Repository review requirements remain authoritative.
 
 ## Establish the evidence
 

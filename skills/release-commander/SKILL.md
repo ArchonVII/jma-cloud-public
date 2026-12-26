@@ -16,7 +16,7 @@ do not maintain a second copy of that procedure here.
 
 Resolve the requested repository/PRs, relevant instructions, worktrees, current
 heads, dirty state, and dependencies. Inspect open PRs and Git worktrees to find
-existing work; file-claim boards are retired.
+existing work.
 
 Separate the user's authorized outcome from the observed repository state.
 A request to inspect, refresh local state, or prepare a clean starting point

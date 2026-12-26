@@ -9,9 +9,7 @@ metadata:
 # Domain Modeling
 
 Make the project's business concepts precise enough to design, implement, and
-test consistently. Use this automatically when terminology or relationships
-change behavior, whether discovered in design, planning, coding, or review.
-Reading an already-clear glossary does not require a modeling session.
+test consistently. Reading an already-clear glossary does not require a modeling session.
 
 ## Ground the model
 

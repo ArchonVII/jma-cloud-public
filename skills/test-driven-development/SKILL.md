@@ -8,8 +8,7 @@ metadata:
 
 # Test Behavior Incrementally
 
-Use tests to catch a real failure and preserve the intended behavior. Load this
-method automatically when implementing behavior that needs regression protection.
+Use tests to catch a real failure and preserve the intended behavior.
 Follow repository testing requirements and the owner's focused-local/required-CI
 policy. A typo, formatting change, or disposable experiment does not need a new
 test just to satisfy a ceremony.

@@ -59,7 +59,7 @@ Establish the required branch/worktree before writing repository artifacts.
 Prefer the repo's bootstrap and teardown tools. If no bootstrap exists, use Git
 worktree/branch operations from fresh origin/default-branch with the repo's
 naming convention. Honor an explicit repo-defined maintenance exception within
-its exact scope. File-claim boards are not part of this workflow.
+its exact scope.
 
 ## 3. Select and load the needed skills automatically
 
