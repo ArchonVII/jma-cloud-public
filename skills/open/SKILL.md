@@ -19,8 +19,7 @@ Read the repository's `AGENTS.md`, any other instruction file that applies (an
 `AGENTS.md` or `CLAUDE.md` of a folder above it or of the folder being worked
 in), the work's plan file in `docs/lanes/`, the repo's decision log, and the
 supplied
-issue/PR including material comments. Check the owner inbox once according to
-the owner's workflow. Reuse a fresh result already in context.
+issue/PR including material comments.
 
 Inspect Git status, worktrees, and open PRs. Preserve unrelated changes. An
 existing branch with a merged or closed PR is retired; start follow-up work

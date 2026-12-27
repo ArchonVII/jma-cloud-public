@@ -16,9 +16,8 @@ session rather than repeat inventory.
 
 Read the repository's `AGENTS.md`, any other instruction file that applies (an
 `AGENTS.md` or `CLAUDE.md` of a folder above it or of the folder being worked
-in), and the work's plan file in `docs/lanes/`. Check the
-owner inbox once as required by the owner's workflow, and inspect relevant Git
-state, worktrees, and open PRs before changing files. Keep unrelated work intact.
+in), and the work's plan file in `docs/lanes/`. Inspect
+relevant Git state, worktrees, and open PRs before changing files. Keep unrelated work intact.
 Old transcripts and bookmarks are evidence, not competing active plans.
 
 Give a brief state update only when it helps: current task, what is already
